@@ -1,0 +1,22 @@
+import { defineConfig } from "@playwright/test";
+export default defineConfig({
+  testDir: "tests",
+  testMatch: "*.spec.ts",
+  timeout: 60000,
+  expect: { timeout: 10000 },
+  workers: 2,
+  fullyParallel: true,
+  reporter: "list",
+  use: {
+    baseURL: "http://127.0.0.1:3091",
+    channel: process.env.PW_CHANNEL || "chrome",
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
+  },
+  webServer: {
+    command: "npm run start -- --hostname 127.0.0.1 --port 3091",
+    url: "http://127.0.0.1:3091",
+    reuseExistingServer: false,
+    timeout: 90000,
+  },
+});
